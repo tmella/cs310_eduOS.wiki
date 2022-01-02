@@ -92,12 +92,58 @@ void main() {
 ```
 
 ***Save you current progress by running***
+> This requires you to have git set up on your machine
 ```
    TODO: come up with some sort of method for saving this
 
  Presumably, the students should have to fork this repo and save their progress in a new branch
 
 ```
+
+# Task 2: Multitasking (context switching)
+
+Multitasking is a crucial concept in all operating systems, essentially it provides the user with the impression that the machine is running multiple operations. In reality, we know that this is simply not true as the CPU can only process 1 thing(fix) at a time. To provide this "illusion" the OS switches between multiple tasks incredibly quickly, which is achieved by _context switching_. 
+
+As we saw before, when we create a process it is stored in a _PCB_ in the OSs heap, which contains all the information we need to be able to run this task. For example, in order to switch from process1 to process2 we follow the following procedure:
+
+* Store the current registers into process1's PCB 
+* Set the registers to the values stored in process2's PCB
+* Run process2
+
+Most of this procedure is written in pure assembly, which can be found here ``kernel/process/context_switch.asm``.
+> Given that at this stage we are manually manipulating the CPUs registers, we use raw assembly rather than inline C as it could be exposed to wrapper code added by the compiler. This way we avoid our implementation being compiler dependent
+
+Now that we understand what context switching is, your next task is:
+
+- [ ] Create two tasks which switch between themselves
+
+What you should be able to achieve from this task is to have two tasks which switch between each other directly by calling ``context_switch``. Each task should carry on from where it left off and continue to run. 
+
+Therefore, you could write a loop in each task which prints out a ``char`` or ``int``, modifies the value and then switches to the other task. Perhaps you could print in different colours to achieve a visual difference between both tasks, and we use a value that updates with each switch to ensure that are variables are restored on each switch. 
+
+> Ordinarily, a process would not call the ``context_switch`` method directly, however this will suffice for this task. 
+
+The methods for each process that you need to complete can be found at ``kernel/process/tasks/task2.c``, the templates for which are:
+
+```C
+
+void process_one_text() {
+    // TODO: add a loop, which modifies and prints a var then switch to process_two
+    // Terminates the process
+    exit(0);
+}
+
+void process_two_text() {
+    // TODO: add a loop, which modifies and prints a var then switch to process_one
+    // Terminates the process
+    exit(0);
+}
+
+```
+
+
+
+// TODO: talk about how context switching is essentially dead time
 
 
 
