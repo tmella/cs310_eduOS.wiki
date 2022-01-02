@@ -141,9 +141,66 @@ void process_two_text() {
 
 ```
 
+In order to carry out the above you will need to use the following methods:
+```C
+// Pointer to a PCB
+process_control_block *process; 
+
+// Switch to process
+context_switch(process);
+
+// Printing methods
+printf("Int: %d, Char: %c, Hex: %x, Str: %s",4, 'A', 0x10, "example");
+printf_c(COLOR_CODE, "This will be red: %d", 7);
+
+```
+
+### What have I leant here?
+Essentially, once having completed this task you should be able to run a task, switch to another task, and then return back to were you were in the previous state without loosing you location in the program. 
+
+### Context switching is wasted time
+One of the principal aims of context switching is to make the most of the CPU, in some systems we only have 1 so we cannot allow a single process to hog it, therefore context switching allows us to switch to another task while one is waiting for I/O, sleeping, etc. However, it is worth noting that while we manually change register values, the CPU is doing ***nothing***
 
 
-// TODO: talk about how context switching is essentially dead time
+
+***
+## Advanced task: Context Switching implementation
+_This task is to be completed after you have completed all other tasks_
+
+In the previous task two processes were created which switch between themselves, however the logic for context switching already provided. The reason for this is that the implementation is written in pure assembly (NASM x86 assembler), and is considered outside of the scope of a second year student taking an OS module. However, if you would like to take a peek into the lower level world that is assembly then I encourage you to try the following. 
+
+You can load a version of the OS with your current changes by running the following:
+```
+ TODO: need to decide on a branching strategy. Do we want to just checkout the current file, or perhaps retrench for the student? 
+```
+
+What this has done is practically remove the ``context_switch`` implementation found at ``kernel/process/context_switch.asm``. The makefile configuration, and the "body" of the routine should still be in place in the very basic form as below. If you try to run this then you will most certainly get a very ugly OS glitch, the behaviour for which will be unpredictable, either a stream of exceptions thrown as interrupts, a constantly flashing screen as the IR now points at a random location in memory, or simply it won't boot. 
+
+```nasm
+context_switch:
+
+    ret
+```
+
+Your task should be to:
+
+- [] Implement the process switching logic in assembly
+
+For which you are going to have to be aware of the following assembly instructions:
+
+```nasm 
+
+  push ;
+  pop ; 
+  mov ;
+  cmp ;
+
+  jmp ;
+
+```
+
+***
+
 
 
 
