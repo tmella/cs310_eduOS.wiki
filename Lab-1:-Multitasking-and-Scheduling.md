@@ -184,7 +184,7 @@ context_switch:
 
 Your task should be to:
 
-- [] Implement the process switching logic in assembly
+- [ ] Implement the process switching logic in assembly
 
 For which you are going to have to be aware of the following assembly instructions:
 
@@ -201,6 +201,37 @@ For which you are going to have to be aware of the following assembly instructio
 
 ***
 
+
+# Task 3: Scheduling
+
+A scheduler in an operating system is the component in charge of determining what tasks should be run and when. As you may have seen there are many types of scheduling algorithms: FCFS, SJF, Priority Scheduling, Round Robin Scheduling (RR), etc. Each with their pros/cons, and complexities. 
+
+The simplest version there is is the First Come First Serve scheduler, which runs process as they are added to the scheduling queue. For now the scheduler that this OS runs is a FCFS scheduler. Your task is:
+
+- [ ] Convert the scheduler into Round Robin scheduler. 
+
+
+### Required background knowledge
+
+#### PIT Timer
+As you may have noticed from the initialisation output, the OS comes with a timer, which can be found in ``kernel/interrupt/timer.h``. The task of the timer is to COMPLETE LATER ...
+
+The timer works by leveraging the PIT chip in the machine which will send an interrupt every so often, the frequency for such is set by the OS designer general _20 Hz_, and on every interrupt it updates an internal counter to be able to keep track of time passing. 
+
+You will have to leverage the timer to create a periodic function to interrupt the currently running process and reschedule with the method ``reschedule()`` every _n_ ms. 
+
+#### Structure of PCB
+Currently, the PCB only stores the necessary information it needs to run a FCFS scheduler, however you may need to add to this struct in order to enrich the PCB with the information you will require. (Actually, I'm not sure this is the case anymore I think I added it TODO check) 
+
+
+
+
+TODO: remember to discuss race conditions, sleep and interrupts as an extra
+
+
+# Technical concepts
+
+In this section you will find all the necessary technical information about the systems we are discussing here but that are perhaps slightly too verbose for the lab sheet. 
 
 
 
