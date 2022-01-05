@@ -216,12 +216,38 @@ The simplest version there is is the First Come First Serve scheduler, which run
 #### PIT Timer
 As you may have noticed from the initialisation output, the OS comes with a timer, which can be found in ``kernel/interrupt/timer.h``. The task of the timer is to COMPLETE LATER ...
 
-The timer works by leveraging the PIT chip in the machine which will send an interrupt every so often, the frequency for such is set by the OS designer general _20 Hz_, and on every interrupt it updates an internal counter to be able to keep track of time passing. 
+The timer works by leveraging the PIT chip in the machine which will send an interrupt every so often, the frequency for such is set by the OS designer, generally _20 Hz_, and on every interrupt it updates an internal counter to be able to keep track of time passing. 
 
 You will have to leverage the timer to create a periodic function to interrupt the currently running process and reschedule with the method ``reschedule()`` every _n_ ms. 
 
 #### Structure of PCB
-Currently, the PCB only stores the necessary information it needs to run a FCFS scheduler, however you may need to add to this struct in order to enrich the PCB with the information you will require. (Actually, I'm not sure this is the case anymore I think I added it TODO check) 
+Currently, the PCB only stores the necessary information it needs to run a FCFS scheduler, however you may need to add to this struct in order to enrich the PCB with the information you will require. (Actually, I'm not sure this is the case anymore I think I added it TODO 
+
+#### Implement the preempt process logic
+We've just seen that the timer will send a pulse every 1/20th of a second, and consequentially will call the scheduler function _scheduler_timer_handler()_. This method determines what the scheduler will do on every clock pulse (?). Currently, it just does the following:
+
+* Update the counter on each waiting task (sleeping task), and reschedule any which are ready
+
+```C
+void scheduler_timer_handler() {
+    lock_scheduler();
+    process_waiting();
+    preempt_processes(); //TODO: method to be implemented for RR scheduling
+    unlock_scheduler();
+}
+```
+***Your task is to implement the ``preempt_processes()`` method***. Remember this method will be called every 1/20th of a second, therefore this method should take care of the following:
+
+* Keep a counter to check if _n_ ms have elapsed 
+* If so, then call reschedule
+* Else, increment the counter
+
+
+#### Race conditions
+You may have noticed from the original scheduler, that _lock_scheduler()_ and _unlock_scheduler()_ are called before and after, _reschedule()_, respectively. These methods disable and enable interrupts (add a footnote), essentially this means that the code that is about to be executed is critical and nothing else can interrupt it (keyboard, timer, etc). Once a process is assigned and has correctly been loaded into the registers via ``context_switch``, then ``sti`` is called to re-enable interrupts. 
+
+Therefore, when implementing the RR scheduler you will also have to make calls to ``reschedule()``, and you should therefore make sure that race conditions cannot occur. Realistically, it is very unlikely for this to happen, but its always safer to make your code as safe as possible. Debugging race conditions is practically impossible!!!
+
 
 
 
