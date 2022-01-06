@@ -1,6 +1,39 @@
 
 ### Set up
-TODO: need to describe how to use the set up script 
+First of all you should clone the OS:
+```
+git clone https://github.com/tmella/cs310_eduOS
+cd cs310_eduOS
+```
+
+#### Running on DCS
+DCS systems will already have all the necessary dependencies to run the project. To set up all the required ENV variables, and helper tools (``oshelper``), go ahead and run the following:
+```bash
+chmod +x config.sh # Make executable
+source ./config.sh 
+```
+
+
+#### Running locally _( Linux and OSX only )_
+If you are running locally its likely you won't have the required dependencies (unless you are into OS development). The script ``dependency-installer.sh`` will take care of all downloading, and building the required software, which will be added to ``build-tools/bin``. (This allows for a non-intrusive installation, just delete the directory and consider it gone). Run as follows:
+```bash
+chmod +x dependency-installer.sh
+./dependency-installer.sh
+```
+This will install the required compiler, assembler, and GNU tools required. 
+
+***The emulator however cannot be built from source*** (unless you have specific linux system, 35min and patience), therefore it will have to be installed traditionally with a package manager. The guide for which can be found at the [OS README](https://github.com/tmella/cs310_eduOS/blob/main/README.md)
+
+One completed the above. You can set up your environment to run the OS with:
+```bash
+chmod +x config.sh # Make executable
+source ./config.sh 
+```
+
+***
+
+
+
 
 ## Processes (a quick overview)
 Processes, as you will have seen in CS241, processes in an OS are simply programs in execution. Most operations and applications running on your machine at the moment are different running processes all working together to keep the machine running. Therefore one of the main roles of an OS is processes management, this includes creation, destruction, scheduling and resource management. In our educational operating system this is all handled in the _scheduler.c_ (add relative link) file. 
