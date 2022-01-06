@@ -32,6 +32,11 @@ source ./config.sh
 
 ***
 
+Finally, you can load lab1 with the ``oshelper`` CLI:
+```bash
+oshelper load lab1
+```
+
 
 
 
