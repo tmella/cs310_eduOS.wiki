@@ -1,5 +1,12 @@
 ## Welcome to the Educational Operating System
 
-_Wiki Page Tree_
+#### Labs 
 
-[[Link Text|https://github.com/tmella/cs310_project/wiki/Lab-1:-Multitasking-and-Scheduling]]
+* [Lab 1: Multitasking and Scheduling
+  Edit New Page
+  ](https://github.com/tmella/cs310_eduOS/wiki/Lab-1:-Multitasking-and-Scheduling)
+
+
+#### Additional Resources
+
+* [Helper Scripts](https://github.com/tmella/cs310_eduOS/wiki/Project-Helper-Scripts)
