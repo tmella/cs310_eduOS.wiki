@@ -187,7 +187,7 @@ calling ``context_switch`` (not using the scheduler yet). Each task should carry
 > Ordinarily, a process would not call the ``context_switch`` method directly, however for now without the help of the
 > scheduler this is the best we can achieve.
 
-Realistically, any method which calls context switch will do. However, to appreciate the context switch in action 
+Realistically, any method which calls context switch will suffice. However, to appreciate the context switch in action 
 it is preferable that you add a loop to the method that perhaps breaks out after _n_ iterations, and context switching at each iteration. 
 And for a more visible solution, you could have each method print out a ``char`` or ``int``, which increaments every so often.
 And finally, for a very visual solution each method could print a different color. 
@@ -321,6 +321,41 @@ You may have seen in the code or the PCB, that all processes at any one point ha
 * RUNNING: the processes in being run, usually unique (with single CPUs)
 * WAITING: waiting for I/O, then will be placed back on the ready queue
 * TERMINATED: process has been killed and is awaiting clean up (usually kept for accounting, just free unneeded memory)
+
+These states are stored in the PCB, and each PCB is held in a certain queue, used by the scheduler to determine 
+what to run next (except for the current process as there is only ever one). When all queues 
+are empty, what does the OS do? 
+
+Well, when there is nothing to be done then the OS simply does nothing, it essentially 
+tells the CPU to halt (to not waste resources) until an interrupt occurs breaking it out of "hibernation". This is achived 
+via the ***idle process***. In this OS a small green square in the top right corner of the screen represents that the _idle process_ is 
+indeed running. It should look like:
+
+// TODO add image
+
+### Defining processes: FCFS vs RR
+Here you will have to replace the processes you defined in task 2, with some new functions that will allows us to 
+clearly appreciate the benefits of the RR scheduler. One of its main benefits is that processes with a short execution time 
+do not have to wait as long for other processes. In order to demonstrate this clearly we will define two processes, the first 
+of which will take approximately 15s and the second a mere 3s. 
+
+```C
+void process_one_text() {
+    sleep(9000);
+    exit(0);
+}
+```
+
+Once all processes have successfully completed, the OS will print out all the CPU usage and waiting time 
+for each process. You can use this function as some sort of benchmark to compare the waiting time improvement. 
+
+Initially, the results should look something like:
+
+// TODO: add image with online editor 
+
+You should, by the end of this task, reduce the waiting time of Process 2. 
+
+> If the benchmark is 0s it is likely because of loss of precision in the OS 
 
 
 ### Required background knowledge
