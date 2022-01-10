@@ -351,7 +351,7 @@ for each process. You can use this function as some sort of benchmark to compare
 
 Initially, the results should look something like:
 
-// TODO: add image with online editor 
+[[/images/initial_screen.png|ALT TEXT]]
 
 You should, by the end of this task, reduce the waiting time of Process 2. 
 
