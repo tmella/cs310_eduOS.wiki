@@ -471,6 +471,14 @@ printf you must first specify the color attribute. Naturally, you could use any 
 normally defined as a 2 digit hexadecimal value defined as ``0x<text\><background\>``. You can use the following table with its color codes 
 to form the correct color attribute:
 
+
+| Dec  | Hex | Binary | Colour |
+| ------------- | ------------- | ------------ | ------- |
+| 0  | Content Cell  | cell | cell |
+| 0  | Content Cell  | cell | cell |
+| 0  | Content Cell  | cell | cell |
+| 0  | Content Cell  | cell | cell |
+| Content Cell  | Content Cell  | cell | cell |
 // TODO need to add table (ill google the attribute value when I land)
 
 
