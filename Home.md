@@ -2,9 +2,7 @@
 
 #### Labs 
 
-* [Lab 1: Multitasking and Scheduling
-  Edit New Page
-  ](https://github.com/tmella/cs310_eduOS/wiki/Lab-1:-Multitasking-and-Scheduling)
+* [Lab 1: Multitasking and Scheduling](https://github.com/tmella/cs310_eduOS/wiki/Lab-1:-Multitasking-and-Scheduling)
 
 
 #### Additional Resources
