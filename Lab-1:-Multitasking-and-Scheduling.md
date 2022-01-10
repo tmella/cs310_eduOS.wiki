@@ -331,7 +331,7 @@ tells the CPU to halt (to not waste resources) until an interrupt occurs breakin
 via the ***idle process***. In this OS a small green square in the top right corner of the screen represents that the _idle process_ is 
 indeed running. It should look like:
 
-// TODO add image
+[[/images/idle_process.png|ALT TEXT]]
 
 ### Defining processes: FCFS vs RR
 Here you will have to replace the processes you defined in task 2, with some new functions that will allows us to 
