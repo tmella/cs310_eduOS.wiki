@@ -65,7 +65,7 @@ typedef struct {
 > these data types defined by _<stdint.h>_ allocated the full required data, and when working at such a low level where 
 > memory alignment is crucial it's preferable to use it. 
 
-This structure will most likely different from the theory you will have seen in lectures. Such as missing ..... The reason for this is that at this stage of the OS development we will be focussing solely on Kernel processes rather a user process. We will dive into processes and rights in lab2/3. The difference essentially lies in:
+This structure will most likely differ from the theory you will have seen in lectures. The reason for this is that at this stage of the OS development we will be focussing solely on Kernel processes rather a user process. We will dive into processes and rights in lab2/3. The difference essentially lies in:
 * We do not load an executable file known as a process text and store it in memory. Instead we store a pointer to a kernel function which will be executed by placing it on the process stack
 * Each process does not have its own heap (dynamic memory region) as if necessary they will use ``k_malloc(uint_32)`` (it does have its own stack)
 
@@ -115,7 +115,7 @@ void welcome_process() {
 
 You should complete the above message to create a process which will greet you once set up is complete. 
 
-> stdlib: If you are familiar with C you will know that many of the methods you regularly use (printf, malloc, strcpy) are provided by a standard library usually included as part of the OS that you are using. Therefore, this OS has an stdlib of its own, which can be found at ``stdlib/`` TODO: improve sounds a bit blunt. 
+> stdlib: If you are familiar with C you will know that many of the methods you regularly use (printf, malloc, strcpy) are provided by a standard library usually included as part of the OS that you are using. Therefore, this OS has an stdlib of its own, which can be found at ``stdlib/``
 
 You are encouraged to use one of the bellow methods to get started:
 ```C
@@ -166,7 +166,7 @@ void main() {
 
 
 Multitasking is a crucial concept in all operating systems, essentially it provides the user with the impression that 
-the machine is running multiple operations simultaneously. In reality, we know that this is simply not true as the CPU can only process 1 thing(fix) at a time. To provide this "illusion" the OS switches between multiple tasks incredibly quickly, which is achieved by _context switching_. 
+the machine is running multiple operations simultaneously. In reality, we know that this is simply not true as the CPU can only process 1 process at a time. To provide this "illusion" the OS switches between multiple tasks incredibly quickly, which is achieved by _context switching_. 
 
 As we saw before while creating the welcome message, at creation time processes are stored in a _PCB_ in the OSs heap, which contains all the information we need to be able to run this task. For example, in order to switch from process1 to process2 we follow the following procedure:
 
@@ -306,7 +306,7 @@ For which you are going to have to be aware of the following assembly instructio
 ### Scheduler overview
 A scheduler in an operating system is the component in charge of determining what tasks should be run and when. As you may have seen there are many types of scheduling algorithms: FCFS, SJF, Priority Scheduling, Round Robin Scheduling (RR), etc. Each with their pros/cons, and complexities. 
 
-The simplest version there is is the First Come First Serve scheduler, which runs process as they are added to the scheduling queue. For now the scheduler that this OS runs is a FCFS scheduler. Your task is:
+The simplest version there is is the First Come First Serve scheduler, a non-preemptive scheduler which runs processes as they are added to the scheduling queue. For now the scheduler that this OS runs is a FCFS scheduler. Your task is:
 
 - [ ] Convert the scheduler into Round Robin scheduler. 
 
@@ -361,14 +361,11 @@ You should, by the end of this task, reduce the waiting time of Process 2.
 ### Required background knowledge
 
 #### PIT Timer: in order to periodically execute code
-As you may have noticed from the initialisation output, the OS comes with a timer, which can be found in ``kernel/interrupt/timer.h``. The task of the timer is to COMPLETE LATER ...
+As you may have noticed from the initialisation output, the OS comes with a timer, which can be found in ``kernel/interrupt/timer.h``. 
 
 The timer works by leveraging the PIT chip in the machine which will send an interrupt every so often, the frequency for such is set by the OS designer, generally _20 Hz_, and on every interrupt it updates an internal counter to be able to keep track of time passing. 
 
 You will have to leverage the timer to create a periodic function to interrupt the currently running process and reschedule with the method ``reschedule()`` every _n_ ms. 
-
-#### Structure of PCB 
-Currently, the PCB only stores the necessary information it needs to run a FCFS scheduler, however you may need to add to this struct in order to enrich the PCB with the information you will require. (Actually, I'm not sure this is the case anymore I think I added it TODO 
 
 ### Overview of required steps
 
@@ -386,10 +383,12 @@ We've just seen that the timer will send a pulse every 1/20th of a second, and c
 
 ```C
 void scheduler_timer_handler() {
-    lock_scheduler();
-    process_waiting();
-    preempt_processes(); //TODO: method to be implemented for RR scheduling
-    unlock_scheduler();
+    if (scheduler_started) {
+        lock_scheduler();
+        process_waiting();
+        preempt_processes();
+        unlock_scheduler();
+    }
 }
 ```
 ***Your task is to implement the ``preempt_processes()`` method***.  
