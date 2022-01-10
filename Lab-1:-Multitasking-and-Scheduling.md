@@ -469,17 +469,27 @@ int printf_c(char c_attribute, const char *format, ...)
 I'm sure you are familiar with how the printf formatting works (if not check out this link). However, in this version of 
 printf you must first specify the color attribute. Naturally, you could use any 8 byte value to define this value, but its 
 normally defined as a 2 digit hexadecimal value defined as ``0x<text\><background\>``. You can use the following table with its color codes 
-to form the correct color attribute:
+to form the correct color attribute ([source](https://en.wikipedia.org/wiki/BIOS_color_attributes)):
 
 
-| Dec  | Hex | Binary | Colour |
-| ------------- | ------------- | ------------ | ------- |
-| 0  | Content Cell  | cell | cell |
-| 0  | Content Cell  | cell | cell |
-| 0  | Content Cell  | cell | cell |
-| 0  | Content Cell  | cell | cell |
-| Content Cell  | Content Cell  | cell | cell |
-// TODO need to add table (ill google the attribute value when I land)
+| Dec  | Hex | Colour |
+| --- | --- | --- |
+| 0  | 0x0  | Black | 
+| 1  | 0x1  | Blue | 
+| 2  | 0x2  | Green | 
+| 3  | 0x3  | Cyan | 
+| 4  | 0x4  | Red | 
+| 5  | 0x5  | Magenta | 
+| 6  | 0x6  | Brown | 
+| 7  | 0x7  | Light Grey | 
+| 8  | 0x8  | Dark Grey | 
+| 9  | 0x9  | Light Blue | 
+| 10 | 0xA  | Light Green | 
+| 11 | 0xB  | Light Cyan | 
+| 12 | 0xC  | Light Red | 
+| 13 | 0xD  | Light Magenta | 
+| 14 | 0xE  | Yellow | 
+| 15 | 0xF  | White | 
 
 
 
