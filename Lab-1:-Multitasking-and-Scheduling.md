@@ -340,10 +340,28 @@ do not have to wait as long for other processes. In order to demonstrate this cl
 of which will take approximately 15s and the second a mere 3s. 
 
 ```C
+# Long process
 void process_one_text() {
-    sleep(9000);
+    int i  = 0 ;
+    while(1) {
+        i++;
+        if(i == 2147483647)
+            break;
+    }
     exit(0);
 }
+
+# Short process
+void process_two_text() {
+    int i  = 0 ;
+    while(1) {
+        i++;
+        if(i == 1147483647)
+            break;
+    }
+    exit(0);
+}
+
 ```
 
 Once all processes have successfully completed, the OS will print out all the CPU usage and waiting time 
@@ -433,9 +451,7 @@ oshelper run
 You should be able to appreciate that so far our solution has not worked, it probably switched to task 2, but thats it. 
 This is because there are still other things we need to take into account. 
 
-Firstly, when time has come to interrupt the currently running process we have simply switched out the process without re-allocating the running process to a scheduler queue (``ready_queue``, ``waiting_list``). Therefore, just before rescheduling you should make sure you:
-* Change the status of the process (running -> ready)
-* Re-queue the current process to the appropriate data structure
+Firstly, when time has come to interrupt the currently running process we have simply switched out the process without re-allocating the running process to a scheduler queue (``ready_queue``, ``waiting_list``). Therefore, just before rescheduling you should make sure you re-queue the current process to the appropriate data structure
 
 Be careful not to queue the idle process, as the scheduler expects to never encounter this process, therefore a small check in the form of an ``if`` statement will make sure the current ``reschedule()`` implementation continues working. 
 > There is no need to save the process state as this is done by the ``context-switch`` routine. 
