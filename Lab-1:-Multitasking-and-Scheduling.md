@@ -151,11 +151,8 @@ void main() {
 
 ***Save you current progress by running***
 > This requires you to have git set up on your machine
-```
-   TODO: come up with some sort of method for saving this
-
- Presumably, the students should have to fork this repo and save their progress in a new branch
-
+```bash
+oshelper save "Custom commit msg"
 ```
 
 # Task 2: Multitasking (context switching)
@@ -252,7 +249,11 @@ but frequent (dead time).
 Here its very important to note that if we context switch too frequently, as we will see in a moment, can lead to _thrashing_ (is this just mem)
 and we end up wasting time despite the attempt to save time. 
 
-
+### Saving current progress
+In order to save the progress made in this task go ahead and run the following:
+```bash
+oshelper save "Custom message"
+```
 
 ***
 ## Advanced task: Context Switching implementation
@@ -467,6 +468,14 @@ It is important to note that this ***must*** be called before ``reschedule``, as
 back to the caller EIP and acknowledge the interrupt. If we call it after we wont be able to receive interrupts and consequentially 
 we wont be able to halt any process. If its infinite then the OS will loose control. 
 
+### What have I learnt in this section?
+If all has gone well, your OS should now be a preemptive Round Robin scheduler. By using final benchmarks provided, you should be able to appreciate that in the FCFS algorithm, process 1 took all its required CPU straight away while forcing process 2 to wait for it, despite its short execution time. However now, task 2 is able to complete its work in far less time that before. 
+Also, by leveraging the PIC timer in the OS you have started to work with CPU interrupts. Here, the timer halts the current execution of the processor to notify it of time passing. This concept will become very relevant in future labs when we start to work with user processes (everyday applications with no Kernel permissions). 
+
+
+## Feedback
+Feedback on this lab would be greatly appreciated as it will have a direct affect on this and future labs. To leave feedback on the lab please complete the following form: [Google Forms](https://forms.gle/aSj2SAJBEhPY988T8)
+
 
 # Technical concepts
 
@@ -486,7 +495,6 @@ I'm sure you are familiar with how the printf formatting works (if not check out
 printf you must first specify the color attribute. Naturally, you could use any 8 byte value to define this value, but its 
 normally defined as a 2 digit hexadecimal value defined as ``0x<text\><background\>``. You can use the following table with its color codes 
 to form the correct color attribute ([source](https://en.wikipedia.org/wiki/BIOS_color_attributes)):
-
 
 | Dec  | Hex | Colour |
 | --- | --- | --- |
