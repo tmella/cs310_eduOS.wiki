@@ -476,6 +476,18 @@ Also, by leveraging the PIC timer in the OS you have started to work with CPU in
 ## Feedback
 Feedback on this lab would be greatly appreciated as it will have a direct affect on this and future labs. To leave feedback on the lab please complete the following form: [Google Forms](https://forms.gle/aSj2SAJBEhPY988T8)
 
+## Saving changes to a forked repository
+> Forking guide below, skip if you are comfortable with git
+ 
+If you would like to save the changes you have made to your own git repository then this can be achieved by forking. Essentially, what forking does is make a clone of this project and saves it to your github account. This way you can modify it in any way you like without affecting the root project.
+
+Initially, you cloned the original project and, if you saved your project in between tasks, then you committed locally to a repository which points to the _remote origin_  of the original project. To redirect the changes to your account you must do the following:
+1. Log into Github.com and fork the original project (top right hand side of the page)
+2. Redirect the origin to point to your new cloned remote repository. This can be done with the following command:
+```
+git remote set-url origin <FORKED_URL> 
+git push -u origin lab1_work
+```
 
 # Technical concepts
 
