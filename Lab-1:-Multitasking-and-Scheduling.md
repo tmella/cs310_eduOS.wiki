@@ -2,7 +2,7 @@
 ### Set up
 Start by cloning the OS repository: 
 ```
-git clone https://github.com/tmella/cs310_eduOS
+git clone https://github.com/tmella/cs310_eduOS.git
 cd cs310_eduOS
 ```
 
