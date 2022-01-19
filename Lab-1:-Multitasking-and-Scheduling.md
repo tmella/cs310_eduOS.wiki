@@ -43,7 +43,7 @@ oshelper load lab1
 
 ## Processes (a quick overview)
 Processes, as you will have seen in CS241, are simply programs in execution. Most operations and applications running on your machine at the moment are different running processes all sharing CPU time to run. 
-Therefore, one of the main roles of an OS is processes management, this includes creation, destruction, scheduling and resource management. In our educational operating system this is all handled in the _scheduler.c_ (add relative link) file. 
+Therefore, one of the main roles of an OS is processes management, this includes creation, destruction, scheduling and resource management. In our educational operating system this is all handled in the _scheduler.c_ file. 
 
 Processes are represented by _process control blocks_ PCBs, these store all the information necessary to manage a process. The definition for this OS can be found in _process.h_ and is structured in the following manner:
 
@@ -496,7 +496,7 @@ In this section you will find all the necessary technical information about the 
 
 ***
 
-###Printing to the screen
+### Printing to the screen
 The _stdlib_ provided by this OS is very similar to the standard GNU library, so you should be familiar with how 
 most of the methods work, however some have a certain level of customization. We are writing our own OS after all, so 
 why not change (improve methods). Therefore, the following method has been added to be able to print with color to the screem:
@@ -504,7 +504,7 @@ why not change (improve methods). Therefore, the following method has been added
 ```C
 int printf_c(char c_attribute, const char *format, ...) 
 ```
-I'm sure you are familiar with how the printf formatting works (if not check out this link). However, in this version of 
+I'm sure you are familiar with how the printf formatting works (if not check out this [link](https://documentation.help/C-Cpp-Reference/printf.html) ). However, in this version of 
 printf you must first specify the color attribute. Naturally, you could use any 8 byte value to define this value, but its 
 normally defined as a 2 digit hexadecimal value defined as ``0x<text\><background\>``. You can use the following table with its color codes 
 to form the correct color attribute ([source](https://en.wikipedia.org/wiki/BIOS_color_attributes)):
