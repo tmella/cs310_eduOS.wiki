@@ -58,7 +58,7 @@ typedef struct {
 } process_control_block;
 ```
 
-> Are you familiar with uint32_t notation? These data types represent and are able to 
+> Are you familiar with uint32_t data types? These data types represent and are able to 
 > hold the same amount of data as we would with any std type definded by C (char, int, long ...), 
 > however these types are not guaranteed to allocate the required amount of bits for the specificed data type.
 > Say we define an int, then 32 bytes is the max however, the compiler will allocate up to this amount. On the other hand, 
@@ -85,20 +85,17 @@ oshelper run
 > happens on the DCS machines). Be careful that _Qemu_ (the emulator) will often grab your mouse and you may struggle
 > to get it back, for this I encourage you to use keyboard shortcuts to return back to the terminal window.
 
-If all has worked then you should be presented with the following screen:
-
-
-***If not then please call a helper over***
+***If the compilation or emulation fails (no OS) then please call a helper over***
 
 Once all the set up is done, you will be presented with a screen which will wait for you to press _y_ to continue to the next screen. _Before_ pressing _y_ you are encouraged to have a look at what is going on. 
 
-_What is happening here?_ When the OS boots it goes through a few operations before it can be considered function. Namely, bootloading, initialising each component of the OS (processes, memory, timer, interrupts, etc). (TODO add a link to this)
+_What is happening here?_ When the OS boots it goes through a few operations before it can be considered function. Namely, bootloading, initialising each component of the OS (processes, memory, timer, interrupts, etc).
 
 
 ### Writing my first process
 Now that we can run the actual OS, I encourage you to open the project in your favourite IDEA. As a shortcut to open the project in _Atom_ go ahead and run the following: ``oshelper atom`` or ``atom <proj_dir>``
 
-Navigate to the file ``/kernel/process/tasks/task1.c``. And you should the following method:
+Navigate to the file ``/kernel/process/tasks/task1.c``. And you should find the following method:
 
 ```C
 #define RED_ON_BLACK 0x04
@@ -135,7 +132,7 @@ oshelper run
 
 
 ### What have I achieved so far?
-As said before an OS manages hundreds of processes simultaneously, however for now we have started by creating and running just one. Once you have finished defining the welcome method, the method is loaded into a process by using the following method, which can be found on _line `135`_ in ``kernel/kernel.c``:
+As said before an OS manages hundreds of processes simultaneously, however for now we have started by creating and running just one. Here the main take away should be how is the process represented in the OS. This you should be able to find by looking at the ``kernel/process/process.h`` file in conjunction with the ``create_process()`` method in ``kernel/process/process-scheduler.c`` Once you have finished defining the welcome method, the method is turned into a process by using the following method, which can be found on _line `135`_ in ``kernel/kernel.c``:
 
 ```C
 void main() {
@@ -266,8 +263,8 @@ _This task is to be completed after you have completed all other tasks_
 In the previous task two processes were created which switch between themselves, however the logic for context switching already provided. The reason for this is that the implementation is written in pure assembly (NASM x86 assembler), and is considered outside of the scope of a second year student taking an OS module. However, if you would like to take a peek into the lower level world that is assembly then I encourage you to try the following. 
 
 You can load a version of the OS with your current changes by running the following:
-```
- TODO: need to decide on a branching strategy. Do we want to just checkout the current file, or perhaps retrench for the student? 
+```bash
+  git checkout remotes/origin/empty-context kernel/process/context_switch.asm
 ```
 
 What this has done is practically remove the ``context_switch`` implementation found at ``kernel/process/context_switch.asm``. The makefile configuration, and the "body" of the routine should still be in place in the very basic form as below. If you try to run this then you will most certainly get a very ugly OS glitch, the behaviour for which will be unpredictable, either a stream of exceptions thrown as interrupts, a constantly flashing screen as the IR now points at a random location in memory, or simply it won't boot. 
