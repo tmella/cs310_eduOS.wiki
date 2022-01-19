@@ -425,7 +425,7 @@ macros? in order to perform conversions (ticks <-> seconds).
 ```
 Now you can go ahead and define a constant value ``TIME_QUANTUM``, which will be the amount of the time a process will be allocated.
 ```C
-#define TIME_QUANTOM 999999 # Just an example, 
+#define TIME_QUANTUM 999999 # Just an example, 
 # Preferably defined in Ticks not seconds, if not youll have to do a conversion each time
 ```
 
