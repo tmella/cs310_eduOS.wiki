@@ -85,6 +85,10 @@ oshelper run
 > happens on the DCS machines). Be careful that _Qemu_ (the emulator) will often grab your mouse and you may struggle
 > to get it back, for this I encourage you to use keyboard shortcuts to return back to the terminal window.
 
+The welcome screen should look like:
+
+[[/images/initial_screen.png|ALT TEXT]]
+
 ***If the compilation or emulation fails (no OS) then please call a helper over***
 
 Once all the set up is done, you will be presented with a screen which will wait for you to press _y_ to continue to the next screen. _Before_ pressing _y_ you are encouraged to have a look at what is going on. 
@@ -302,7 +306,7 @@ For which you are going to have to be aware of the following assembly instructio
 ***
 
 ### Scheduler overview
-A scheduler in an operating system is the component in charge of determining what tasks should be run and when. As you may have seen there are many types of scheduling algorithms: FCFS, SJF, Priority Scheduling, Round Robin Scheduling (RR), etc. Each with their pros/cons, and complexities. 
+A scheduler in an operating system is the component in charge of determining what tasks should be run and when. As you may have seen there are many types of scheduling algorithms: First Come First Serve (FCFS), SJF, Priority Scheduling, Round Robin Scheduling (RR), etc. Each with their pros/cons, and complexities. 
 
 The simplest version there is is the First Come First Serve scheduler, a non-preemptive scheduler which runs processes as they are added to the scheduling queue. For now the scheduler that this OS runs is a FCFS scheduler. Your task is:
 
@@ -338,7 +342,7 @@ do not have to wait as long for other processes. In order to demonstrate this cl
 of which will take approximately 15s and the second a mere 3s. 
 
 ```C
-# Long process
+// Long process
 void process_one_text() {
     int i  = 0 ;
     while(1) {
@@ -349,7 +353,7 @@ void process_one_text() {
     exit(0);
 }
 
-# Short process
+// Short process
 void process_two_text() {
     int i  = 0 ;
     while(1) {
@@ -367,7 +371,7 @@ for each process. You can use this function as some sort of benchmark to compare
 
 Initially, the results should look something like:
 
-[[/images/initial_screen.png|ALT TEXT]]
+[[/images/idle_process.png|ALT TEXT]]
 
 You should, by the end of this task, reduce the waiting time of Process 2. 
 
