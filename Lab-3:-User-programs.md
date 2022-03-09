@@ -73,10 +73,13 @@ We will ease into the world of user processes by creating our first user program
 #include "memory.h"
 
 int main(int argc, const char *argv[]) {
-    
+   printf("This is a user program");
 }
 
 ```
+Feel free to add any message you want. 
+
+In lab 1 we saw how to set up and run a kernel process. As a reminder 
 
 
 
