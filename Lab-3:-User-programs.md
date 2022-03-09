@@ -14,8 +14,7 @@ cd cs310_eduOS
 DCS systems will already have all the necessary dependencies to run the project. To set up all the required ENV variables, and helper tools (oshelper), go ahead and run the following:
 
 ```bash
-chmod +x config.sh \
-source ./config.sh
+chmod +x config.sh && source ./config.sh
 ```
 
 ### Running locally (Linux and OSX only)
@@ -65,9 +64,24 @@ Finally, if you are familiar with C you will have noticed that the examples prov
 Our OS comes with its own ``stdlib`` including some basic syscalls, in this lab you will be learning about user programs, sycalls and you will implement your own stdlib functions. 
 
 
-
-
 ## Task 1: Write a custom user program
+We will ease into the world of user processes by creating our first user program in this OS. You can do so by creating a new C file in the ``user/`` directory. Much like any runnable file in C it should have a main method. You can use this as a template: 
+
+```C 
+
+#include "stdlib.h"
+#include "memory.h"
+
+int main(int argc, const char *argv[]) {
+    
+}
+
+```
+
+
+
+TODO perhaps consider talking about the crt0 file (appendix?)
+
 ## Task 2: Pass arguments to user programs
 ## Task 3: Implement syscalls
 
