@@ -77,9 +77,33 @@ int main(int argc, const char *argv[]) {
 }
 
 ```
-Feel free to add any message you want. 
+Feel free to add any message you want. Once completed you can go ahead and test out your simple program. 
 
-In lab 1 we saw how to set up and run a kernel process. As a reminder 
+Build and start the OS by running:
+
+```bash
+oshelper run 
+```
+You should be presented with a shell script like the one below:
+
+<img width="777" alt="Screenshot 2022-03-10 at 00 41 27" src="https://user-images.githubusercontent.com/44194617/157564366-7a92d53c-1d54-4599-b920-7c82dcd91fd3.png">
+
+
+
+#### Kernel vs User mode
+In lab 1 we saw how to set up and run a kernel process. As a reminder navigate to the ``create_process()`` method in the ``kernel/process/process_scheduler.c``. A relevant snippet can be found below:
+
+```C
+process_control_block *create_kernel_process(void (*text)()) {
+    ...
+    unsigned int *esp = alloc_frame_addr() + FRAME_SIZE;
+    push_to_stack(esp, (unsigned int) text);
+    push_to_stack(esp, (unsigned int) start_up_process);
+    for(int i = 0; i < 4; i++)
+        push_to_stack(esp, 0);
+    ...
+}
+```
 
 
 
