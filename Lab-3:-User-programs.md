@@ -88,9 +88,21 @@ You should be presented with a shell script like the one below:
 
 <img width="777" alt="Screenshot 2022-03-10 at 00 41 27" src="https://user-images.githubusercontent.com/44194617/157564366-7a92d53c-1d54-4599-b920-7c82dcd91fd3.png">
 
+When in _bash_ (unix shell) you navigate your machine by executing different commands such as (``ls``,``clear``, ``cd``), each of these commands are originally user applications written in some higher level language which are then compiled and placed onto the PATH. This OS has been designed in a similar manner, except there is no ``PATH`` all the shell commands are hard coded (for now). The commands available at the moment are: ``ls`` and ``clear``
+
+Go ahead and find and run your new user program. You can run it by executing the following:
+
+```bash
+shell> <program_name>
+```
+
+***Your program should then execute and return you back to the shell when completed***
 
 
-#### Kernel vs User mode
+#### Theory: Kernel vs User mode
+
+_What is the difference between this and processes in Lab 1?_
+
 In lab 1 we saw how to set up and run a kernel process. As a reminder navigate to the ``create_process()`` method in the ``kernel/process/process_scheduler.c``. A relevant snippet can be found below:
 
 ```C
@@ -104,12 +116,43 @@ process_control_block *create_kernel_process(void (*text)()) {
     ...
 }
 ```
+The take away from this code snipped is how we are setting up the stack to execute the process. We start by adding the register values that the ``context_switch.asm`` routine expects, then we add an intermediary helper method ``start_up_process``, and finally we point to the program text. 
 
+In order to switch the user mode the stack setup varies very slightly, we leverage the set up function, now called ``user_startup`` in order to perform the jump into _user mode_. This can be seen below:
 
+```C
+process_control_block *create_process_u(char *name) {
+    ...
+    push_to_stack(esp, PROCESS_START);
+    push_to_stack(esp, 0);
+    push_to_stack(esp, (unsigned int) user_start_up);
+    for(int i = 0; i < 4; i++)
+        push_to_stack(esp, 0);
+    ....
+}
 
-TODO perhaps consider talking about the crt0 file (appendix?)
+void user_start_up(uint32_t text) {
+    unlock_scheduler();
+    jump_usermode(text);
+}
+```
+``jump_usermode`` is an assembly routine defined in ``kernel/process/user_switch.asm`` which among other things changes the data and code segments that we defined in our [GDT](todoAddLink) during the boot process. Essentially, this sets the required flags to tell the CPU that we are in user mode and that only certain operations are now permitted.
+
+***
+
+If you want to test this out for yourself. You can go ahead and try to run a malicious instruction to see that indeed you cannot. For instance, try adding the following into your new program:
+
+```C
+asm volatile("hlt");
+``` 
+> This instruction puts the CPU to sleep. Its what we use for the idle function. It would be very dangerous if my Java program could take down my whole machine
+
+You should be presented with the following error. The app will be terminated and the shell process will return:
+<img width="719" alt="Screenshot 2022-03-10 at 09 57 15" src="https://user-images.githubusercontent.com/44194617/157637545-7833c846-98d3-4f6e-9557-63e43e9305de.png">
+
 
 ## Task 2: Pass arguments to user programs
+TODO perhaps consider talking about the crt0 file (appendix?)
 ## Task 3: Implement syscalls
 
 
