@@ -151,8 +151,110 @@ You should be presented with the following error. The app will be terminated and
 <img width="719" alt="Screenshot 2022-03-10 at 09 57 15" src="https://user-images.githubusercontent.com/44194617/157637545-7833c846-98d3-4f6e-9557-63e43e9305de.png">
 
 
-## Task 2: Pass arguments to user programs
-TODO perhaps consider talking about the crt0 file (appendix?)
+## Task 2: Pass arguments to user programs (echo)
+As we saw before CLI commands we use in a Linux bash shell are simply programs executed and added to the ``PATH``. These commands allow for arguments to be passed to them, for instance  the command ``ls -a /`` takes 2 arguments as input and then ``ls`` is run with those arguments. 
+
+You may have noticed that in our OS we are still not able to pass arguments to our programs. The reason for this is because of the missing implementation to the following method from ``kernel/process/process_scheduler.c``:
+
+```C
+void pass_args(unsigned int * esp, int argc, char **argv) {
+    // TODO: implement in Lab 2 task 2
+}
+```
+
+This method essentially adds the arguments to the program stack. Most C programs start with a main method with the following signature ``int main(int argc, const char *argv[])``, this signature expects to find the arguments on the stack, therefore when creating the user process we must set up the stack to match the expected signature. 
+
+> Normally, the compiler would take care of such things, however at this low level it is down to us to implement this
+
+*** 
+***Your task is to implement the CLI command ``echo``*** 
+
+By the end of the lab you should be able to run the following:
+
+```bash 
+shell> echo "Wow I created my own echo"
+```
+
+Required steps:
+* Create a program named echo 
+* Set up the process stack to pass the arguments 
+* Modify ctr0 file to hand args over to user program
+
+
+### Create echo program
+There should already be a file called ``echo.c`` in the ``user/`` directory. This file is empty and is up to you to implement. The implementation should be rather straight forward in that it should simply print the arguments it receives. 
+
+**Reminder of C entry point:** The main method in C which has the signature ``int main(int argc, const char *argv[])`` is the main entry point to our program. As you can see the method expects two arguments to be passed by the caller (OS) ``argc`` and ``argv``. The former provides us with the number of arguments passed to the program and ``argv`` is an array of char pointers, here we store all the arguments that have been passed to the program. 
+
+With the above in mind to implement echo you should have to create a loop which iterates ``argc`` times and prints to the screen using the ``stdlib/`` method ``void printf(const char *format, ...)`` to print to the screen. 
+
+### Set up the stack
+Now that we have a simple echo program written it is time to add the arguments to the programs stack. 
+
+When we call a method in any program under the hood what happens is that the arguments to this method are previously placed onto the stack and therefore the method knows exactly where to find them. Usually, the compiler of a program takes care of placing values onto the stack and the callee method just expects to find them there. You will see more of this in detail if you take _Compiler Design_. However, in our case when we are creating a process we create the stack manually as you should be able to appreciate from the following method:
+
+``` C
+unsigned int *set_user_stack(unsigned int stack_btm, int argc, char **argv) {
+    // Stack grows down so add Frame
+    unsigned int *esp = stack_btm + FRAME_SIZE;
+
+    /* Set the arguments Main will expect */
+    pass_args(esp, argc, argv);
+
+    push_to_stack(esp, PROCESS_START);
+    push_to_stack(esp, 0);
+    push_to_stack(esp, (unsigned int) user_start_up);
+    for(int i = 0; i < 4; i++)
+        push_to_stack(esp, 0);
+
+    return esp;
+}
+```
+Remember the stack grows upwards therefore when we context switch to this process the stack will be read from bottom up, therefore the arguments to be passed to our program should be placed above ``PROCESS_START`` (entry point for the program). This logic, which you will need to complete can be found at:
+
+``` C
+
+void pass_args(unsigned int *esp, int argc, char **argv) {
+    // add argvs to the stack 
+    // finally add the argc 
+}
+```
+You should add methods to the stack by using the provided macros: 
+```C
+#define push_to_stack(esp, elem) (*(--esp) = elem)
+```
+
+Once done, if ordered correctly these elements will be placed onto the stack. 
+
+### Passing args to the program
+You may remember from the last lab that all user programs are linked with a file ``ctr0.c`` placed at the very beginning. This file acts as the entry point for any user program. Essentially, the idea is that we use this file to do any required set up before execution the file, so this could include memory management, and other ``stdlib`` functionality that needs to be pre-created. 
+This file is also in charge of exiting the program and returning control back to the OS once the method has finished. This can be found in this line:
+
+```C
+exit(main(0, 0));
+```
+Here your task is to very simply pass the parameters received in the ``_start`` method to the main method of the user program. Eventually, it should look like:
+
+```C
+exit(main(argc, argv));
+```
+
+This simple task is a quick reminder that the user program does not just start executing immediately if not there are intermediary steps taken by the OS to ensure correct execution. 
+
+
+***
+
+If all has gone well you should have a working implementation of ``echo``. Go ahead and test it out by running:
+
+```bash 
+oshelper run 
+```
+And then in the OS call:
+
+```bash 
+echo This is my working echo
+```
+
 ## Task 3: Implement syscalls
 
 
