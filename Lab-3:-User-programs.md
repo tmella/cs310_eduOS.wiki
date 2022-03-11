@@ -360,5 +360,18 @@ Printing in colour probably doesn't seem like the most impressive high level ach
 Finally, we saw some basic inline assembly notation. C is a low level language by nature, but we have taken that one step further by forcing the compiler to include assembly instructions directly rather than relying on ``gcc`` to do it for us. 
 
 
+## Saving changes to a forked repository
+> Forking guide below, skip if you are comfortable with git
+ 
+If you would like to save the changes you have made to your own git repository then this can be achieved by forking. Essentially, what forking does is make a clone of this project and saves it to your github account. This way you can modify it in any way you like without affecting the root project.
+
+Initially, you cloned the original project and, if you saved your project in between tasks, then you committed locally to a repository which points to the _remote origin_  of the original project. To redirect the changes to your account you must do the following:
+1. Log into Github.com and fork the original project (top right hand side of the page)
+2. Redirect the origin to point to your new cloned remote repository. This can be done with the following command:
+```
+git remote set-url origin <FORKED_URL> 
+git push -u origin lab3_work
+```
+
 
 
