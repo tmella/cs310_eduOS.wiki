@@ -315,6 +315,29 @@ In order to do this you should navigate to ``stdlib/syscall.c`` and add implemen
 
 Your implementation should resemble that of ``void print_syscall(char *text, unsigned int colour)`` but with an extra register and value. 
 
+#### Color codes
+The color of text and the background is defined as a char value. This value normally defined as a 2 digit hexadecimal value as ``0x<text\><background\>``. You can use the following table with its color codes 
+to form the correct color attribute ([source](https://en.wikipedia.org/wiki/BIOS_color_attributes)):
+
+| Dec  | Hex | Colour |
+| --- | --- | --- |
+| 0  | 0x0  | Black | 
+| 1  | 0x1  | Blue | 
+| 2  | 0x2  | Green | 
+| 3  | 0x3  | Cyan | 
+| 4  | 0x4  | Red | 
+| 5  | 0x5  | Magenta | 
+| 6  | 0x6  | Brown | 
+| 7  | 0x7  | Light Grey | 
+| 8  | 0x8  | Dark Grey | 
+| 9  | 0x9  | Light Blue | 
+| 10 | 0xA  | Light Green | 
+| 11 | 0xB  | Light Cyan | 
+| 12 | 0xC  | Light Red | 
+| 13 | 0xD  | Light Magenta | 
+| 14 | 0xE  | Yellow | 
+| 15 | 0xF  | White | 
+
 
 ***
 
@@ -331,6 +354,10 @@ Add the code to a user program and run it with:
 ```bash 
 shell> <program_name> 
 ```
+
+#### What have I learnt here?
+Printing in colour probably doesn't seem like the most impressive high level achievement as in most languages it is a simple one liner. However, in this task we have not only dived into how it is done, if not we implement the method ourselves. You learned how programs interact with the OS via interrupts called syscall, and you saw how ``stdlib`` is slightly more that just boilerplate code. 
+Finally, we saw some basic inline assembly notation. C is a low level language by nature, but we have taken that one step further by forcing the compiler to include assembly instructions directly rather than relying on ``gcc`` to do it for us. 
 
 
 
