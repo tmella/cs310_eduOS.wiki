@@ -313,7 +313,18 @@ In order to do this you should navigate to ``stdlib/syscall.c`` and add implemen
 * Move the colour to ``esi`` 
 * Move the syscall code to ``eax`` (the same value as defined in the OS)
 
-Your implementation should resemble that of ``void print_syscall(char *text, unsigned int colour)`` but with an extra register and value. 
+Your implementation should resemble that of ``void print_syscall(char *text, unsigned int colour)`` but with an extra register and value. As seen below:
+
+```C
+void print_syscall(char *text) {
+    asm("mov %0, %%edi;"
+        "mov %1, %%eax;"
+        "int $0x80;"
+    : : "r" (text), "r" (SYSCALL_PRINT)
+    : "eax", "edi", "esi"
+    );
+}
+```
 
 #### Color codes
 The color of text and the background is defined as a char value. This value normally defined as a 2 digit hexadecimal value as ``0x<text\><background\>``. You can use the following table with its color codes 
