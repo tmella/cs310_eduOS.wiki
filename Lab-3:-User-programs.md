@@ -365,6 +365,11 @@ Add the code to a user program and run it with:
 ```bash 
 shell> <program_name> 
 ```
+You should see something like:
+
+<img width="710" alt="Screenshot 2022-03-11 at 17 33 58" src="https://user-images.githubusercontent.com/44194617/157918922-9858c61c-6499-46fb-a20f-8fadee4799cd.png">
+
+
 
 #### What have I learnt here?
 Printing in colour probably doesn't seem like the most impressive high level achievement as in most languages it is a simple one liner. However, in this task we have not only dived into how it is done, if not we implement the method ourselves. You learned how programs interact with the OS via interrupts called syscall, and you saw how ``stdlib`` is slightly more that just boilerplate code. 
