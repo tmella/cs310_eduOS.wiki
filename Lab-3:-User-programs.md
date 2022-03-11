@@ -154,77 +154,57 @@ You should be presented with the following error. The app will be terminated and
 ## Task 2: Pass arguments to user programs (echo)
 As we saw before CLI commands we use in a Linux bash shell are simply programs executed and added to the ``PATH``. These commands allow for arguments to be passed to them, for instance  the command ``ls -a /`` takes 2 arguments as input and then ``ls`` is run with those arguments. 
 
-You may have noticed that in our OS we are still not able to pass arguments to our programs. The reason for this is because of the missing implementation to the following method from ``kernel/process/process_scheduler.c``:
+You may have noticed that in our OS we are still not able to pass arguments to our programs. The reason for this is because of the incomplete implementation to the method ``int parse_args(char *cmd, char **cmds)`` in ``kernel/shell.c``. Currently, the shell takes the first word from the input and drops the rest. 
 
-```C
-void pass_args(unsigned int * esp, int argc, char **argv) {
-    // TODO: implement in Lab 2 task 2
+Your first task is to convert the string ``cmd`` into a series of substrings and save it to a ``char**``, an array of strings. 
+
+For this you will have to implement the function ``char *next_word(char *str1)``, which initially takes as input a sentence and it will return a pointer to the first word. This method should store a static variable to the previously parameter ``str1`` so that to fetch the next word of the same sentence you only have to call ``next_word(null_ptr)``. You should add your implementation to the following method:
+File located at ``stdlib/string.c``
+``` C
+char *next_word(char *str1) {
+    static char* remainder;
+    
+    /* Technically unreachable if string formatted correctly */
+    return null_ptr;
 }
 ```
 
-This method essentially adds the arguments to the program stack. Most C programs start with a main method with the following signature ``int main(int argc, const char *argv[])``, this signature expects to find the arguments on the stack, therefore when creating the user process we must set up the stack to match the expected signature. 
+This method is a simplified version of the standard string method provided by GNU ``char *strtok(char *str, const char *delim)``, which divides a sentence based on a specified delimiter. In our case we assume delim will always be whitespace. 
 
-> Normally, the compiler would take care of such things, however at this low level it is down to us to implement this
+An overview of the required steps is:
+* Ignore initial whitespace
+* Iterate over first word until end of string ``\0`` or a space ``' '``
+* Add a string end to the first word (``'\0'``)
+* Set the sentence pointer to the next char after the first word (for the next call)
+* Use this method in ``parse_args`` in ``kernel/shell``
+
 
 *** 
-***Your task is to implement the CLI command ``echo``*** 
 
-By the end of the lab you should be able to run the following:
+Now that we are able to parse our shell input into commands we now need to propagate these commands from the OS shell down to the user application. 
 
-```bash 
-shell> echo "Wow I created my own echo"
-```
+The first step we will need to take is provide two arguments to the ``create_user_process`` method. This method will expect you to pass the command name (already provided), ``int argc`` a count of the number of params, and finally ``char ** argv`` an array of strings of the actual commands. 
 
-Required steps:
-* Create a program named echo 
-* Set up the process stack to pass the arguments 
-* Modify ctr0 file to hand args over to user program
+You may recognise these parameter names from most C applications main method. Main, the entry point to C programs, has the signature: ``int main(int args, char *argv[])``. These arguments that the method expects are exactly the parameters we are currently trying to pass. When we call any method in C they way the parameters are passed to the method is through the stack. Whoever calls this method must be sure to place all arguments in a specified order before calling, because if not this method will not find the arguments and will read whatever value it finds on the stack. Therefore our current task is to correctly place these values on the stack. 
 
-
-### Create echo program
-There should already be a file called ``echo.c`` in the ``user/`` directory. This file is empty and is up to you to implement. The implementation should be rather straight forward in that it should simply print the arguments it receives. 
-
-**Reminder of C entry point:** The main method in C which has the signature ``int main(int argc, const char *argv[])`` is the main entry point to our program. As you can see the method expects two arguments to be passed by the caller (OS) ``argc`` and ``argv``. The former provides us with the number of arguments passed to the program and ``argv`` is an array of char pointers, here we store all the arguments that have been passed to the program. 
-
-With the above in mind to implement echo you should have to create a loop which iterates ``argc`` times and prints to the screen using the ``stdlib/`` method ``void printf(const char *format, ...)`` to print to the screen. 
-
-### Set up the stack
-Now that we have a simple echo program written it is time to add the arguments to the programs stack. 
-
-When we call a method in any program under the hood what happens is that the arguments to this method are previously placed onto the stack and therefore the method knows exactly where to find them. Usually, the compiler of a program takes care of placing values onto the stack and the callee method just expects to find them there. You will see more of this in detail if you take _Compiler Design_. However, in our case when we are creating a process we create the stack manually as you should be able to appreciate from the following method:
+The stack setup is taken care of in ``kernel/process/process_scheduler.c``, specifically in the method ``set_user_stack``, which then calls ``pass_args``. Here is where we need to inject our newly parsed parameters. Currently, the stack sets both ``args`` and ``argv`` to 0. You task is to modify these values and use the parameters passed in from the shell. You should modify this method, specifically calls to ``push_to_stack()``:
 
 ``` C
-unsigned int *set_user_stack(unsigned int stack_btm, int argc, char **argv) {
-    // Stack grows down so add Frame
-    unsigned int *esp = stack_btm + FRAME_SIZE;
+unsigned int * pass_args(page_directory_t *dir, unsigned int * esp, int argc, char **argv) {
+    // TODO: implement in Lab 2 task 2
 
-    /* Set the arguments Main will expect */
-    pass_args(esp, argc, argv);
+    if(argc > 0) {
+        // Copying string to shared met location
 
-    push_to_stack(esp, PROCESS_START);
-    push_to_stack(esp, 0);
-    push_to_stack(esp, (unsigned int) user_start_up);
-    for(int i = 0; i < 4; i++)
+        /* Here we push a pointer to this shared memory */
         push_to_stack(esp, 0);
+    }
 
+    /* Push the final number of arguments*/
+    push_to_stack(esp, 0);
     return esp;
 }
 ```
-Remember the stack grows upwards therefore when we context switch to this process the stack will be read from bottom up, therefore the arguments to be passed to our program should be placed above ``PROCESS_START`` (entry point for the program). This logic, which you will need to complete can be found at:
-
-``` C
-
-void pass_args(unsigned int *esp, int argc, char **argv) {
-    // add argvs to the stack 
-    // finally add the argc 
-}
-```
-You should add methods to the stack by using the provided macros: 
-```C
-#define push_to_stack(esp, elem) (*(--esp) = elem)
-```
-
-Once done, if ordered correctly these elements will be placed onto the stack. 
 
 ### Passing args to the program
 You may remember from the last lab that all user programs are linked with a file ``ctr0.c`` placed at the very beginning. This file acts as the entry point for any user program. Essentially, the idea is that we use this file to do any required set up before execution the file, so this could include memory management, and other ``stdlib`` functionality that needs to be pre-created. 
@@ -244,7 +224,17 @@ This simple task is a quick reminder that the user program does not just start e
 
 ***
 
-If all has gone well you should have a working implementation of ``echo``. Go ahead and test it out by running:
+If all has gone well you should be able to pass arguments to a program. The way we can test this is by implementing a very basic CLI command ``echo``. 
+
+### Create echo program
+There should already be a file called ``echo.c`` in the ``user/`` directory. This file is empty and is up to you to implement. The implementation should be rather straight forward in that it should simply print the arguments it receives. 
+
+**Reminder of C entry point:** The main method in C which has the signature ``int main(int argc, const char *argv[])`` is the main entry point to our program. As you can see the method expects two arguments to be passed by the caller (OS) ``argc`` and ``argv``. The former provides us with the number of arguments passed to the program and ``argv`` is an array of char pointers, here we store all the arguments that have been passed to the program. 
+
+With the above in mind to implement echo you should have to create a loop which iterates ``argc`` times and prints to the screen using the ``stdlib/`` method ``void printf(const char *format, ...)`` to print to the screen. 
+
+
+Once you are done with your print look, you can test your work by running:
 
 ```bash 
 oshelper run 
@@ -255,6 +245,75 @@ And then in the OS call:
 echo This is my working echo
 ```
 
+
+***
+
+
+
 ## Task 3: Implement syscalls
+Now that we are familiar with the concept of Kernel and User space, its time to dive into how exactly user programs can run privileged operations within this limited mode. 
+
+The truth is they cannot, at least not on their own. User applications must request any privileged operations be carried our by the operating system. You can recall from the last lab that when we mapped the Kernel to each process, yet we cannot actually access that code or text(data). So they was we get around this is request from the OS that certain operations be carried out for us. This type of API published by the Operating System is referred to as system calls. 
+
+System calls, usually wrapped in ``stdlib`` helper functions, are not functions as we know then in C. In ``x86`` they are actually interrupts. This means that we essentially forcing the CPU to halt execution to deal with our request. This type of interrupt cannot be triggered via a regular C method. These types of instructions can only be done in ``assembly``, however we are able to introduce _inline assembly_ into C. An example of this is for example:
+
+```C
+void set_page_dir(page_directory_t *dir) {
+    asm volatile ("mov %0, %%eax;"
+                  "mov %%eax, %%cr3"
+    : : "r" (dir)
+    : "eax"
+    );
+}
+```
+This type of command tells the C compiler to inject the assembly in between the instructions generated by C. 
+
+*** 
+
+At the moment user applications can only print in black and white, however we would like them to be able to print in colour. The screen driver which is part of the Kernel space has two methods ``print_string`` and ``print_string_colour``, however at the moment we are unable to call this from the user space. Therefore, the only way is to leverage syscalls. 
+
+In order to fully connect user applications and the driver you will have to do the following:
+* Create a new syscall in the ``OS``
+* Create a new syscall call in ``stdlib``
+
+### Syscall in the OS
+Here what we are doing is expanding the API methods we are exposing to the user world. To do so you will have to navigate to ``kernel/sycalls.c``. This file handles and dispatches the syscall interrupts to the appropriate methods in the OS. 
+
+A syscall in an OS is trigger by calling the following instruction ``int 0x80``. This instruction interrupts the CPU, which is then caught by the operating systems interrupt handler found at ``kernel/interrupts/idt.c``. When triggering an interrupt the values currently in registers at time of interrupt are saved and passed to these handling methods. This allows us to distinguish the types of syscalls, we use the value currently stored in ``eax``. At the moment we have defined the following values:
+
+``` C
+#define SYSCALL_PROCESS_EXIT 0
+#define SYSCALL_PROCESS_SLEEP 1
+#define SYSCALL_PRINT 2
+```
+
+Here you should go ahead and create a fourth type ``SYSCALL_PRINT_C`` and add it to the switch case in the ``handle_syscall`` method. 
+
+You should be able to appreciate how we pass chars in syscall by observing the already implemented ``SYSCALL_PRINT`` method. However, we still need to dedicate a CPU register to store the colour code we wish to print. In this case we will use the ``esi`` register. 
+
+> ``esi`` is a basic register typically used for memory and strings
+
+The switch statement for the ``SYSCALL_PRINT_C`` var should contain a call to the OS screen driver function extracting the ``char *`` from the ``edi`` register and the colour code from the ``esi`` register. 
+
+Something like the below would work:
+
+```C 
+print_string_colour((char *) regs->edi, regs->esi);
+```
+
+Now we have exposed a new OS method we need to create the caller in the ``stdlib``. 
+
+### Syscall in the stdlib
+The ``stdlib`` is created with the aim of reducing the amount of basic code programmers need to write but also is often used to encapsulate the system calls made to the operating system. For instance when printing to the screen, when reading from the file system, etc. 
+Here what we want to do is the latter, we will create a method named ``print_colour(char *ch)`` which will trigger an interrupt and hopefully print to the screen. 
+
+In order to do this you should navigate to ``stdlib/syscall.c`` and add implement the method ``void print_c_syscall(char *text, unsigned int colour)``. This method will be written in inline assembly and will need to do the following:
+
+* Move the esp 
+
+
+
+
+Your task here is to implement the ``stdlib`` function ``void print_syscall(char *text, unsigned int colour)`` 
 
 
