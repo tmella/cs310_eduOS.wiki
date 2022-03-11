@@ -309,11 +309,29 @@ Here what we want to do is the latter, we will create a method named ``print_col
 
 In order to do this you should navigate to ``stdlib/syscall.c`` and add implement the method ``void print_c_syscall(char *text, unsigned int colour)``. This method will be written in inline assembly and will need to do the following:
 
-* Move the esp 
+* Move the text to ``edi``
+* Move the colour to ``esi`` 
+* Move the syscall code to ``eax`` (the same value as defined in the OS)
+
+Your implementation should resemble that of ``void print_syscall(char *text, unsigned int colour)`` but with an extra register and value. 
 
 
+***
+
+If all has gone well you will successfully created an OS syscall. You can test it out by directly calling your method ``print_c_syscall`` from one of your user applications. 
+
+Run the OS with:
+
+```bash 
+oshelper run 
+```
+
+Add the code to a user program and run it with:
+
+```bash 
+shell> <program_name> 
+```
 
 
-Your task here is to implement the ``stdlib`` function ``void print_syscall(char *text, unsigned int colour)`` 
 
 
