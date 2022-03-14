@@ -116,18 +116,52 @@ You should be able to see from the function ``create_user_process`` on line 199 
 * Memory map the program text to ``PROCESS_START`` instead of identity mapping
 * Memory map the program stack to point to ``PROCESS_STACK``
 
-In order to complete each of these tasks you will need to familiarise yourself with the method ``void map_page(...)`` located in ``kernel/memory/paging.c`` as it is crucial to adding frames to the page table, and once you have successfully mapped all required addresses you will have to change the register values for the process. For instance, remember that when we identity mapped we set the ``esp`` (stack) register to the physical value because we had no concept of virtual address, however once mapped this value won't actually make sense to the process so we must provide the virtual address 
+In order to complete each of these tasks you will need to familiarise yourself with the method ``void map_page(...)`` located in ``kernel/memory/paging.c`` as it is crucial to adding frames to the page table, and once you have successfully mapped all required addresses you will have to change the register values for the process. For instance, remember that when we identity mapped we set the ``esp`` (stack) register to the physical value because we had no concept of virtual address, however once mapped this value won't actually make sense to the process so we must provide the virtual address. 
 
+All logic to be changed will be included in this method:
 
+```C
+process_control_block *create_user_process(char *name, int argc, char **argv) {
+    ....
 
-TODO walk through code
+    page_directory_t *dir = create_kmapped_table();
+
+    uint32_t *program_txt = alloc_frame_addr();
+    memcpy(file->data, program_txt, file->size);
+    for(int i = 0; i < required_pages(file->size); i++) {
+        map_page(dir, (unsigned int *) (program_txt + i * FRAME_SIZE), program_txt, 1, 1, 1);
+    }
+
+    /* Create stack */
+    uint32_t stack_btm = (uint32_t) alloc_frame_addr();
+    unsigned int *esp = set_user_stack(dir, stack_btm, argc-1, argv, program_txt);
+
+    /* Map the stack to pre-defined stack address */
+    map_page(dir, esp, esp, 1, 1, 1);
+
+    // TODO: physical -> virtual address
+    pcb->esp = esp;
+    pcb->cr3 = dir;
+    pcb->cpu_ticks = 0;
+    pcb->waiting_ticks = get_current_count();
+    pcb->process_id = process_id++;
+    
+    ....
+}
+```
 
 Here not only have we managed to isolate each process but we have also provided a practically identical address space for every process, despite the fact that in reality all this data is spread out in different frames in main memory. 
 
-TODO add section in rings and kernel protection 
-
 Essentially, the last part of the task is to adjust the entries in the page table so that a user program cannot attack kernel code. 
-TODO add a user program task that will maliciously delete kernel data. 
+If you try to run the following code, you will encounter a page fault error:
+
+``` C
+int *unaccessible = 0x10000; 
+* unaccessible = 77; 
+```
+
+### What have I learnt here
+If done correctly, all your processes should now have the exact same virtual address space meaning that if they each try to access some address ``x`` say ``0x4000000`` then they can without conflict because in reality they are all pointing to different physical locations in memory. This will be very useful for your next task k in which you will have to implement the method ``malloc()`` as you will also need to add a section of memory for a processes heap, the location for which must be fixed as expected in ``crt0`` (our program set up file). 
 
 
 
