@@ -67,10 +67,8 @@ TODO add section in rings and kernel protection
 Essentially, the last part of the task is to adjust the entries in the page table so that a user program cannot attack kernel code. 
 TODO add a user program task that will maliciously delete kernel data. 
 
-# Task 2: 
 
 
-
-# Task 3: Implement Heap 
+# Task 2: Implement Heap 
 Currently, there is
 
