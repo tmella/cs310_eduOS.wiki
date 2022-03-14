@@ -105,11 +105,19 @@ TODO: just example create proper diagram later
 This way we can use any arbitrary location in main memory to store different components of a process and yet the process will believe that it is accessing memory from a completely different location in memory and even in a contiguous manner. 
 
 #### Lower half kernel
-Given that every process will have its own address space, we will also have to include the kernel as part of this address space. Therefore, we create what is called a lower half kernel where 0-<kernel_size> is reserved at the beginning of memory exclusively for the kernel. 
+Given that every process will have its own address space, we will also have to include the kernel as part of this address space as if not it will loose the ability to access kernel code (if its not in the table its non existent). Therefore, we create what is called a lower half kernel where 0-<kernel_size> is reserved at the beginning of memory exclusively for the kernel. 
 
-TODO: add pros and cons
+This strategy is rarely adopted by production level OSs because usually we want user program addresses to start a 0 just to make it easier for the code, however our user programs will start at some arbitrary address ``PROCESS_START``, to which all programs will be compiled and statically linked to. The main take away from this is that programs can be placed anywhere, 0 is just a convention. 
 
-Therefore, given that we will need to map the kernel into every process we will create a routine which will creates a page table and map in the necessary kernel code. You will have to navigate to ``kernel/process/paging.c`` and complete the function
+***
+
+You should be able to see from the function ``create_user_process`` on line 199 of ``kernel/process/process-scheduler`` that it calls the function ``create_kmapped_table()`` which creates a new table for us and automatically adds in the Kernel. The remaining work you need to do to create your own virtual address space is:
+
+* Memory map the program text to ``PROCESS_START`` instead of identity mapping
+* Memory map the program stack to point to ``PROCESS_STACK``
+
+In order to complete each of these tasks you will need to familiarise yourself with the method ``void map_page(...)`` located in ``kernel/memory/paging.c`` as it is crucial to adding frames to the page table, and once you have successfully mapped all required addresses you will have to change the register values for the process. For instance, remember that when we identity mapped we set the ``esp`` (stack) register to the physical value because we had no concept of virtual address, however once mapped this value won't actually make sense to the process so we must provide the virtual address 
+
 
 
 TODO walk through code
