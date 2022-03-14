@@ -166,5 +166,104 @@ If done correctly, all your processes should now have the exact same virtual add
 
 
 # Task 2: Implement Heap 
-Currently, there is
+Now that we have a virtual address space we can now add some dedicated memory for the heap. This fixed virtual memory address will then be used to initialise a processes heap with the ``init_heap`` method from the ``stdlib/memory/``, and used in the ``crt0.c`` file which is called just before a process begins execution. 
+
+To do so navigate back to ``kernel/process/process_scheduler.c`` specifically to ``create_heap()``. In this method, you should allocate a physical frame by calling:
+
+```C
+uint32_t * heap = alloc_frame_addr();
+```
+And finally you will need to map this physical address to a fixed predefined address called ``PROCESS_HEAP`` defined in ``kernel/memory/mem_common.h``. You can do this by calling:
+
+```C
+void map_page(page_directory_t *dir, uint32_t *v_address, uint32_t *p_address, uint32_t p, uint32_t wr, uint32_t us);
+```
+
+Once this is done you can call ``init_heap`` in ``stdlib/crt0.c`` to initialise the heap. 
+
+
+### Implementing malloc
+Now that our process has memory dedicated to the heap, we can go ahead and implement ``malloc``. The region we just allocated essentially just reserves 4096 bytes for us to do whatever we like with. In this case we use it as a heap. The way the heap functions at a very simple level is a double linked list. 
+
+Each element in the list is defined as:
+
+``` C
+typedef struct heap_segment {
+  struct heap_segment *next;
+  struct heap_segment *previous;
+
+  unsigned int size;
+  unsigned char is_allocated;
+} heap_segment_t; 
+```
+
+Initially, the whole 4096 bytes (minus head_segment_t size) is a single element in our list, and every time a call to ``malloc`` is made we add an element to the end of the list with the remaining available space. 
+
+Therefore, your next task is to implement malloc. At a high level your code should do the following:
+
+* Iterate over all heap_segments and find the most appropriately sized non allocated section of memory
+* Once, found create a new element and update the pointer to the list and resize it. 
+
+Its worth remembering that the ``heap_segment_t`` also takes up memory so if a user requests 16 bytes and the header costs 4 then you must find a section of size 20, and similarly the remaining space also needs to take into account the header cost. 
+
+Here I should add a more visual representation of a linked list
+
+You can see the size taken up by any element in C by calling:
+
+```C
+sizeof(heap_segment_t)
+```
+
+Once, you have completed your implementation or would like to test it out you can do so by calling ``malloc``:
+
+```C
+#include "memory."
+
+int main(int argc, const char *argv[]) {
+
+  int *ptr=malloc(10*sizeof(int));  
+
+  for(int i = 0; i<10; i++) {
+     *ptr = i; 
+     ptr++; 
+  }
+
+  for(int i = 10; i>0; i++) {
+     printf("My val is %d", *ptr);
+     ptr--; 
+  }
+
+}
+```
+
+> Remember we run the OS by calling: ``oshelper run``
+
+***
+
+Now that we can allocate memory we should be able to free it. You should create a method called ``free(void *ptr)`` which will give back the memory to be used by another call to ``malloc``. This method will practically be the reverse of the memory allocation method. Essentially, at a high level you should:
+
+* Check that the mem is indeed allocated 
+* Set is as free 
+* Merge left and right with any immediately free neighbours to avoid fragmentation 
+
+> Its worth remembering that if we merge 3 heap segments then we gain an extra ``2*sizeof(heap_segment_t)`` bites. 
+
+
+### What have I learn here ?
+Here you have managed to create your own implementation of ``malloc`` and ``free`` a crucial tool for any coder of C, or C++ to have. Naturally, the algorithm used by GNU's version will have more sophisticated search algorithms than O(n^2) however the basic principle remains the same. 
+
+
+## Saving changes to a forked repository
+> Forking guide below, skip if you are comfortable with git
+ 
+If you would like to save the changes you have made to your own git repository then this can be achieved by forking. Essentially, what forking does is make a clone of this project and saves it to your github account. This way you can modify it in any way you like without affecting the root project.
+
+Initially, you cloned the original project and, if you saved your project in between tasks, then you committed locally to a repository which points to the _remote origin_  of the original project. To redirect the changes to your account you must do the following:
+1. Log into Github.com and fork the original project (top right hand side of the page)
+2. Redirect the origin to point to your new cloned remote repository. This can be done with the following command:
+```
+git remote set-url origin <FORKED_URL> 
+git push -u origin lab3_work
+```
+
 
