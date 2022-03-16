@@ -58,7 +58,7 @@ typedef struct {
 
 > Are you familiar with uint32_t data types? These data types represent and are able to 
 > hold the same amount of data as we would with any std type definded by C (char, int, long ...), 
-> however these types are not guaranteed to allocate the required amount of bits for the specificed data type.
+> however these types are not guaranteed to allocate the required amount of bits for the specified data type.
 > Say we define an int, then 32 bytes is the max however, the compiler will allocate up to this amount. On the other hand, 
 > these data types defined by _<stdint.h>_ allocated the full required data, and when working at such a low level where 
 > memory alignment is crucial it's preferable to use it. 
@@ -185,7 +185,7 @@ calling ``context_switch`` (not using the scheduler yet). Each task should carry
 
 Realistically, any method which calls context switch will suffice. However, to appreciate the context switch in action 
 it is preferable that you add a loop to the method that perhaps breaks out after _n_ iterations, and context switching at each iteration. 
-And for a more visible solution, you could have each method print out a ``char`` or ``int``, which increaments every so often.
+And for a more visible solution, you could have each method print out a ``char`` or ``int``, which increments every so often.
 And finally, for a very visual solution each method could print a different color. 
 
 > The implementation decisions are completely up to you, please choose whichever you feels most 
@@ -210,7 +210,7 @@ void process_two_text() {
 ```
 
 Both methods are already created when setting up the kernel, the initialisation can be found at ``kernel/kernel.can``, 
-which also returns a pointer to the process so that we can manipulate them directrly (you will need them to call ``context_switch``). 
+which also returns a pointer to the process so that we can manipulate them directly (you will need them to call ``context_switch``). 
 ```C
 process_one = create_process(process_one_text);
 process_two = create_process(process_two_text);
@@ -235,7 +235,7 @@ printf_c(COLOR_CODE, "This will be red: %d", 7);
 ### What have I leant here?
 Once having completed this task you should be able to run a task, switch to another task, and then return back to were 
 you were in the previous state without loosing you location in the program. This process we just saw is exactly how 
-operating systems run multiple processes seamingleslly simulataniously. However, normally it is not up to a task 
+operating systems run multiple processes seamlessly simultaneously. However, normally it is not up to a task 
 when another task is allocated CPU time, this is handled by the _scheduler_, which you will modify soon. 
 
 ### Context switching is wasted time
@@ -327,7 +327,7 @@ what to run next (except for the current process as there is only ever one). Whe
 are empty, what does the OS do? 
 
 Well, when there is nothing to be done then the OS simply does nothing, it essentially 
-tells the CPU to halt (to not waste resources) until an interrupt occurs breaking it out of "hibernation". This is achived 
+tells the CPU to halt (to not waste resources) until an interrupt occurs breaking it out of "hibernation". This is achieved 
 via the ***idle process***. In this OS a small green square in the top right corner of the screen represents that the _idle process_ is 
 indeed running. It should look like:
 
@@ -443,7 +443,7 @@ Therefore, when implementing the RR scheduler you will also have to make calls t
 
 With this in mind, go ahead and safely call reschedule once we have reached the allocated time. 
 
-At this stage we have achived enough to warent a test run. Go ahead and test your solution by running:
+At this stage we have achieved enough to warrant a test run. Go ahead and test your solution by running:
 ```bash
 oshelper run
 ```
