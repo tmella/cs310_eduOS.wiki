@@ -9,16 +9,14 @@ cd cs310_eduOS
 #### Running on DCS
 DCS systems will already have all the necessary dependencies to run the project. To set up all the required ENV variables, and helper tools (``oshelper``), go ahead and run the following:
 ```bash
-chmod +x config.sh  # Make script executable
-source ./config.sh  # Add necessary binaries to PATH
+chmod +x config.sh  && source ./config.sh 
 ```
 
 
 #### Running locally _( Linux and OSX only )_
 If you are running locally its likely you won't have the required dependencies (unless you are into OS development). The script ``dependency-installer.sh`` will take care of downloading, and building the required software, which will be added to ``build-tools/bin``. (This allows for a non-intrusive installation, just delete the directory and consider it gone). Run as follows:
 ```bash
-chmod +x dependency-installer.sh
-./dependency-installer.sh
+chmod +x dependency-installer.sh && ./dependency-installer.sh
 ```
 This will install the required compiler, assembler, and GNU tools required. 
 
@@ -499,7 +497,7 @@ In this section you will find all the necessary technical information about the 
 ### Printing to the screen
 The _stdlib_ provided by this OS is very similar to the standard GNU library, so you should be familiar with how 
 most of the methods work, however some have a certain level of customization. We are writing our own OS after all, so 
-why not change (improve methods). Therefore, the following method has been added to be able to print with color to the screem:
+why not change (improve methods). Therefore, the following method has been added to be able to print with color to the screen:
 
 ```C
 int printf_c(char c_attribute, const char *format, ...) 
