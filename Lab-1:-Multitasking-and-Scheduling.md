@@ -85,7 +85,7 @@ oshelper run
 
 The welcome screen should look like:
 
-[[/images/initial_screen.png|ALT TEXT]]
+![](https://github.com/tmella/cs310_eduOS/wiki/images/initial_screen.png)
 
 ***If the compilation or emulation fails (no OS) then please call a helper over***
 
@@ -331,7 +331,7 @@ tells the CPU to halt (to not waste resources) until an interrupt occurs breakin
 via the ***idle process***. In this OS a small green square in the top right corner of the screen represents that the _idle process_ is 
 indeed running. It should look like:
 
-[[/images/idle_process.png|ALT TEXT]]
+![](https://github.com/tmella/cs310_eduOS/wiki/images/idle_process.png)
 
 ### Defining processes: FCFS vs RR
 Here you will have to replace the processes you defined in task 2, with some new functions that will allows us to 
@@ -369,7 +369,7 @@ for each process. You can use this function as some sort of benchmark to compare
 
 Initially, the results should look something like:
 
-[[/images/idle_process.png|ALT TEXT]]
+![](https://github.com/tmella/cs310_eduOS/wiki/images/idle_process.png)
 
 You should, by the end of this task, reduce the waiting time of Process 2. 
 
