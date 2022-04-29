@@ -1,10 +1,10 @@
 ## Set up 
-If you do not already have the project cloned you can do so by running;
+If you do not already have the project cloned you can do so by running:
 
 ```
 git clone https://github.com/tmella/cs310_eduOS.git
 ```
-Then navigate to the projects root directory: 
+Then navigate to the project's root directory: 
 ```bash 
 cd cs310_eduOS
 ```
@@ -17,14 +17,14 @@ chmod +x config.sh && source ./config.sh
 ```
 
 ### Running locally (Linux and OSX only)
-If you are running locally its likely you won't have the required dependencies (unless you are into OS development). The script dependency-installer.sh will take care of downloading, and building the required software, which will be added to build-tools/bin. (This allows for a non-intrusive installation, just delete the directory and consider it gone). Run as follows:
+If you are running locally it's likely you won't have the required dependencies (unless you are into OS development). The script dependency-installer.sh will take care of downloading, and building the required software, which will be added to build-tools/bin. (This allows for a non-intrusive installation, just delete the directory and consider it gone). Run as follows:
 
 ```bash
 chmod +x dependency-installer.sh && ./dependency-installer.sh 
 ```
 This will install the required compiler, assembler, and GNU tools required.
 
-***The emulator however cannot be built from source*** (unless you have specific a linux system, 35min and patience), therefore it will have to be installed traditionally with a package manager. The guide for which can be found at the [OS README](https://github.com/tmella/cs310_eduOS/blob/main/README.md)
+***The emulator however cannot be built from source*** (unless you have specific a Linux system, 35min and patience), therefore it will have to be installed traditionally with a package manager. The guide for which can be found at the [OS README](https://github.com/tmella/cs310_eduOS/blob/main/README.md)
 
 Once completed the above. You can set up your environment to run the OS with:
 
