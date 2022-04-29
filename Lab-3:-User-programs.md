@@ -18,7 +18,7 @@ chmod +x config.sh && source ./config.sh
 ```
 
 ### Running locally (Linux and OSX only)
-If you are running locally its likely you won't have the required dependencies (unless you are into OS development). The script dependency-installer.sh will take care of downloading, and building the required software, which will be added to build-tools/bin. (This allows for a non-intrusive installation, just delete the directory and consider it gone). Run as follows:
+If you are running locally its likely you won't have the required dependencies (unless you are into OS development). The script ``dependency-installer.sh`` will take care of downloading, and building the required software, which will be added to build-tools/bin. (This allows for a non-intrusive installation, just delete the directory and consider it gone). Run as follows:
 
 ```bash
 chmod +x dependency-installer.sh && ./dependency-installer.sh 
@@ -48,7 +48,7 @@ oshelper load lab3
 
 
 ## User programs (an overview)
-In the previous lab we saw that each process is allocated a virtual address space which allows us to provide an application with the illusion that it is working in a contiguous memory block when in reality its memory is potentially spread across the whole RAM (fix). This allows us to not only divide our memory as we see fit (avoid fragmentation independent of a processes memory layout) but also provide memory protection between different processes. To give a real example, it essentially stops your text editor from messing with the weather app. 
+In the previous lab we saw that each process is allocated a virtual address space which allows us to provide an application with the illusion that it is working in a contiguous memory block when in reality its memory is potentially spread across the whole of RAM. This allows us to not only divide our memory as we see fit (avoid fragmentation independent of a processes memory layout) but also provide memory protection between different processes. To give a real example, it essentially stops your text editor from messing with the weather app. 
 
 
 With this idea of protection and isolation in mind most common operating systems (included ours) enforce _protection rings_. This hardware specific (x86) concept essentially grants different permissions to processes depending on what ring they are in. Typically, there are 4 levels of protection (kernel, drivers, drivers (more restrictive), user). However our system will only have 2: kernel mode and user mode. We grant drivers full access to the drivers as they are not external (written by us). 
