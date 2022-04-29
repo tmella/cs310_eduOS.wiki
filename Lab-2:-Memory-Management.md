@@ -48,7 +48,7 @@ oshelper load lab2
 # Memory management (overview)
 One of the most important tasks of an operating system is to determine how to make use of a machines memory. The goal is provide processes (kernel and user) a virtual address space in which they can comfortably operate. Essentially, what a virtual address space provides is an abstraction of the actual physical memory layout of our system. 
 
-Most of the memory that our computer have in RAM is divided by the operating system into frames. Frames are portions of memory of size 4096 bytes. Other than the memory dedicated to the Kernel and its heap, all other memory is equally divided into these frames. 
+Most of the memory that our computer has in RAM is divided by the operating system into frames. Frames are portions of memory of size 4096 bytes. Other than the memory dedicated to the Kernel and its heap, all other memory is equally divided into these frames. 
 
 The reason for dividing physical memory into equal size frames is so that we can successfully map each frame to a section of virtual memory. This is done through paging. Paging allows us to set up a virtual address space for a process by mapping physical frames to virtual addresses via a page table. 
 
@@ -73,34 +73,36 @@ There are many types of paging strategies, the simplest of which is called ident
 
 Identity paging however, comes with little to no benefits as it really removes a lot of the potential away from from paging. A better strategy which allows for more memory independence is to map a physical address to some fixed virtual address. 
 
-TODO add image
-
 
 
 ## Task 1: Implement a Virtual Address space for processes
-If you navigate to ``kernel/memory/paging.c`` you will be able to see that at the moment the kernel currently implements identity paging which maps the whole of main memory to all process. This strategy, the most basic of them all, simply sets ``p_address = v_address``. 
-Clearly, this is the a less than optimal strategy for the following reasons: 
+If you navigate to ``kernel/memory/paging.c`` you will be able to see that, at the moment, the kernel currently implements identity paging which maps the whole of main memory to all process. This strategy, the most basic of them all, simply sets ``p_address = v_address``. 
+Clearly, this is a less than optimal strategy for the following reasons: 
 * There is no concept of memory isolation, any process can simply access any physical address 
 * The memory will not be continuous and the addresses for each process will not be deterministic (constant stack address for all processes)      
 * Paging might as well not be enabled as far a the OS is concerned
 
-Therefore, given the number of disadvantages that this strategy poses we will dedicate the next few tasks to optimising the OS' trading strategy and provide each process with a valid address space. 
+Therefore, given the number of disadvantages that this strategy poses we will dedicate the next few tasks to optimising the OS' paging strategy and provide each process with a valid address space. 
 
-TODO: here we could add a visual mapping
 
 Therefore, rather than a 1-1 mapping we want our processes virtual space to resemble the following:
 
 ```
-_____________________
+_____________________ 0x0
 |                   |
 |      Kernel       |
 |                   |
---------------------- 0x30000000
-|      Stack        |
+--------------------- 
+|       Text        |
 ---------------------
-|    Program Text   |          
---------------------| 
-TODO: just example create proper diagram later
+|       Heap        |          
+---------------------
+|                   |          
+|                   |
+|                   |          
+---------------------
+|       Stack       |          
+---------------------   
 ```
 This way we can use any arbitrary location in main memory to store different components of a process and yet the process will believe that it is accessing memory from a completely different location in memory and even in a contiguous manner. 
 
