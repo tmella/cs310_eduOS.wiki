@@ -526,5 +526,14 @@ to form the correct color attribute ([source](https://en.wikipedia.org/wiki/BIOS
 | 14 | 0xE  | Yellow | 
 | 15 | 0xF  | White | 
 
+### Queue Data Structure
+The queue is a linear data structure which follows a sequential ordering, specifically First In First Out. Elements are placed at the back of the queue and fetched from the front. The interface for the queue provided by the OS's standard library is given by:
+
+```C
+int8_t is_empty(Queue *queue);
+void enqueue(Queue *queue, void *add);
+void *dequeue(Queue *queue);
+```
+
 
 
